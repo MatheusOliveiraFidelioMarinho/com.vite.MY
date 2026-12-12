@@ -46,13 +46,25 @@
   .stage{position:relative; flex:1; overflow:hidden; perspective:1600px}
 
   .page{
-    position:absolute; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    padding:max(28px, env(safe-area-inset-top)) 16px 32px;
+    position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain; touch-action:pan-y; will-change:transform, opacity; backface-visibility:hidden;
+    padding:max(20px, env(safe-area-inset-top)) 12px 24px;
     opacity:0; visibility:hidden; pointer-events:none;
     transform:translateX(40px) rotateY(-6deg); transform-origin:left center;
     transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s linear .7s;
   }
   .page.back{transform:translateX(-40px) rotateY(6deg); transform-origin:right center}
+  .page.drag{transition:none !important}
+  @media (max-width:699px){
+    /* no celular: só deslizar + esmaecer, sem giro 3D (mais leve e fluido) */
+    .page{transform:translate3d(28px,0,0)}
+    .page.back{transform:translate3d(-28px,0,0)}
+    .page.on{transform:none; transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s}
+    .page{transition:opacity .35s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s linear .5s}
+  }
+  .hint{font-family:var(--display); letter-spacing:.24em; text-transform:uppercase; font-size:.66rem; color:var(--ink-soft); margin:28px 0 0; opacity:.8; animation:nudge 2.4s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(6px)}}
+  body{-webkit-tap-highlight-color:transparent; overscroll-behavior:none}
   .page.on{
     opacity:1; visibility:visible; pointer-events:auto; transform:none;
     transition:opacity .7s ease .1s, transform .8s cubic-bezier(.2,.7,.2,1) .05s, visibility 0s;
@@ -64,7 +76,7 @@
     background:var(--paper);
     background-image:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 30%),
                      radial-gradient(ellipse at 100% 100%, rgba(176,141,74,.08), transparent 60%);
-    padding:46px 26px 44px;
+    padding:44px 22px 40px;
     border-radius:3px;
     box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -18px rgba(74,58,20,.35), 0 2px 6px rgba(74,58,20,.08);
   }
@@ -208,6 +220,7 @@
     <p class="cover-name">Yasmin</p>
     <p class="cover-kicker">Para Yasmin, com amor.<br>Uma história escrita ao longo dos dias.</p>
     <p class="monogram">M &amp; Y</p>
+    <p class="hint">deslize para virar a página ›</p>
   </div>
 </section>
 
@@ -577,14 +590,37 @@
     if(e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
   });
 
-  var sx = 0, sy = 0, st = 0;
-  document.addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
-  document.addEventListener('touchend', function(e){
-    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 800){
-      show(dx < 0 ? cur + 1 : cur - 1);
-    }
+  // deslizar com o dedo: a página acompanha o dedo e vira ao soltar
+  var sx = 0, sy = 0, st = 0, axis = null, dx = 0, W = 1;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length > 1) return;
+    var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); axis = null; dx = 0; W = innerWidth;
   }, {passive:true});
+  stage.addEventListener('touchmove', function(e){
+    var t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if(!axis){
+      if(Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      if(axis === 'x'){ pages[cur].classList.add('drag'); }
+    }
+    if(axis !== 'x') return;
+    if(e.cancelable) e.preventDefault();
+    dx = mx;
+    var edge = (dx > 0 && cur === 0) || (dx < 0 && cur === total - 1);
+    var d = edge ? dx * .2 : dx * .9;
+    pages[cur].style.transform = 'translate3d(' + d + 'px,0,0)';
+    pages[cur].style.opacity = String(1 - Math.min(Math.abs(d) / W, 1) * .5);
+  }, {passive:false});
+  function endDrag(){
+    if(axis !== 'x') { axis = null; return; }
+    var p = pages[cur], fast = Math.abs(dx) > 40 && Date.now() - st < 300;
+    p.classList.remove('drag'); p.style.transform = ''; p.style.opacity = '';
+    if(Math.abs(dx) > W * .22 || fast) show(dx < 0 ? cur + 1 : cur - 1);
+    axis = null; dx = 0;
+  }
+  stage.addEventListener('touchend', endDrag, {passive:true});
+  stage.addEventListener('touchcancel', endDrag, {passive:true});
 
   // continuar de onde parou
   var saved = 0;
