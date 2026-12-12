@@ -190,6 +190,30 @@
     .page,.page.on{transition:opacity .3s ease, visibility 0s; transform:none !important}
     .final .heart{animation:none}
   }
+
+  /* versão para imprimir / PDF */
+  @page{size:A5; margin:16mm 14mm}
+  @page cheia{margin:0}
+  @media print{
+    html,body{height:auto; overflow:visible; background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    body{font-size:11.5pt; line-height:1.6; background-image:none}
+    .book{position:static; display:block}
+    .stage{overflow:visible; perspective:none}
+    .nav,.btn,.link,.hint{display:none !important}
+    .page{position:relative; inset:auto; opacity:1 !important; visibility:visible !important; transform:none !important;
+          overflow:visible; padding:0; transition:none; break-after:page; will-change:auto}
+    .sheet{box-shadow:none; background:none; padding:0; min-height:0; border-radius:0}
+    .sheet::before{display:none}
+    .sheet.center{page:cheia; height:210mm; padding:18mm 16mm; background:#fff}
+    .letter .sheet{padding-top:4mm}
+    .sheet.center::before{display:block; inset:7mm}
+    .page.chapter, .page:first-child, .page:nth-child(2){page:cheia}
+    .body p, .body blockquote{break-inside:avoid-page}
+    .letter h3{break-after:avoid}
+    .final{page:cheia; height:210mm; background:var(--night) !important; padding:0 18mm}
+    .final p{opacity:1; transform:none; transition:none; color:#f2e6cc}
+    .final .heart{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -208,7 +232,7 @@
 <section class="page" data-nav="hide">
   <div class="sheet center">
     <svg class="ornament" viewBox="0 0 120 20"><use href="#orn"/></svg>
-    <p class="intro-text"><span class="first">Yasmin,</span>separei algumas palavras que escrevi ao longo dos nossos anos juntos. Talvez você já tenha lido algumas delas, mas hoje quero que leia todas novamente. Porque, enquanto você percorre essa história, vai perceber que o homem que escreveu a primeira carta é o mesmo que hoje está prestes a te esperar no altar. E que, durante todo esse tempo, a única coisa que nunca mudou foi a minha certeza de que seria você.</p>
+    <p class="intro-text"><span class="first">Benzinho,</span>separei algumas palavras que escrevi ao longo dos nossos anos juntos. Talvez você já tenha lido algumas delas, mas hoje quero que leia todas novamente. Porque, enquanto você percorre essa história, vai perceber que o homem que escreveu a primeira carta é o mesmo que hoje está prestes a te esperar no altar. E que, durante todo esse tempo, a única coisa que nunca mudou foi a minha certeza de que seria você.</p>
     <button class="btn" data-go="next">Começar a ler</button>
     <button class="link" id="resume" hidden></button>
   </div>
@@ -277,9 +301,10 @@
     <h3>O dia comum que você tornou especial</h3><span class="rule"></span>
     <div class="body">
       <p>Meu aniversário sempre foi, para mim, um dia comum. Até você decidir que não seria mais.</p>
-      <p>Você fez de tudo para me fazer uma surpresa e transformou um dia qualquer em um dia incrível, especial de verdade.</p>
-      <p>Naquele dia você me mostrou, sem precisar dizer nada, o quanto eu sou importante para você e o quanto você me ama. E me mostra isso até hoje.</p>
-      <p class="big">Eu nunca vou esquecer.</p>
+      <p>Você fez de tudo para me fazer uma surpresa. Preparou tudo na minha casa, no meu quarto, cheio de balões. Me deu flores e ainda mandou bolo no meu serviço.</p>
+      <p>Naquele dia eu senti que você me amava como se estivesse gritando em voz alta. E eu nunca tinha sentido aquilo na vida.</p>
+      <p>Você transformou um dia qualquer em um dia incrível e me mostrou o quanto eu sou importante para você.</p>
+      <p class="big">Isso para sempre será uma lembrança especial para mim.</p>
     </div>
   </article>
 </section>
@@ -470,6 +495,18 @@
       <p>Hoje, olhando para trás, vejo como Deus foi conduzindo cada etapa. Primeiro fomos dois jovens se conhecendo, depois namorados, companheiros, pré-noivos, noivos e agora estamos prestes a nos tornar marido e mulher.</p>
       <p>Cada etapa teve sua beleza, seu tempo e seu propósito.</p>
       <p class="big">E eu viveria tudo novamente para chegar exatamente até você.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">01 de agosto de 2025</p>
+    <h3>Nossa casinha</h3><span class="rule"></span>
+    <div class="body">
+      <p>Nesse dia, definitivamente, fomos morar juntos.</p>
+      <p>Nossa casinha deixou de ser um plano e virou endereço: o lugar onde a gente chega depois do dia, divide tudo, ri das coisas bobas e agradece a Deus um pelo outro.</p>
+      <p class="big">A melhor escolha da minha vida.</p>
     </div>
   </article>
 </section>
