@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Yasmin, com amor</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Uma história que Deus escreveu, e que eu escolheria viver mil vezes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Para Yasmin, com amor">
+<meta property="og:description" content="Uma história que Deus escreveu, e que eu escolheria viver mil vezes.">
+<meta property="og:image" content="https://convitemy.vercel.app/assets/foto-juntinhos.jpg">
+<meta name="theme-color" content="#f4ecdc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4a3a14;
+    --ink-soft:#7a6a45;
+    --gold:#b08d4a;
+    --gold-deep:#8a6a2c;
+    --gold-light:#e8d39a;
+    --paper:#fbf7ef;
+    --bg:#efe5d1;
+    --rose:#b9776a;
+    --night:#1f1a12;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --display:"Italiana", "Cormorant Garamond", Georgia, serif;
+    --script:"Pinyon Script", "Snell Roundhand", cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; height:100%}
+  body{
+    font-family:var(--serif); color:var(--ink);
+    font-size:clamp(18px, .6vw + 15px, 21px); line-height:1.65;
+    background:var(--bg);
+    background-image:radial-gradient(ellipse at 50% 0%, #f8f1e3 0%, transparent 70%),
+                     radial-gradient(ellipse at 50% 100%, #e6d7b9 0%, transparent 70%);
+    overflow:hidden; -webkit-font-smoothing:antialiased;
+    transition:background-color .9s ease;
+  }
+  body.dark{background:var(--night)}
+
+  .book{position:fixed; inset:0; display:flex; flex-direction:column}
+  .stage{position:relative; flex:1; overflow:hidden; perspective:1600px}
+
+  .page{
+    position:absolute; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:max(28px, env(safe-area-inset-top)) 16px 32px;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateX(40px) rotateY(-6deg); transform-origin:left center;
+    transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s linear .7s;
+  }
+  .page.back{transform:translateX(-40px) rotateY(6deg); transform-origin:right center}
+  .page.on{
+    opacity:1; visibility:visible; pointer-events:auto; transform:none;
+    transition:opacity .7s ease .1s, transform .8s cubic-bezier(.2,.7,.2,1) .05s, visibility 0s;
+  }
+
+  /* folha de papel */
+  .sheet{
+    position:relative; max-width:640px; margin:0 auto; min-height:100%;
+    background:var(--paper);
+    background-image:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 30%),
+                     radial-gradient(ellipse at 100% 100%, rgba(176,141,74,.08), transparent 60%);
+    padding:46px 26px 44px;
+    border-radius:3px;
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -18px rgba(74,58,20,.35), 0 2px 6px rgba(74,58,20,.08);
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:10px; border:1px solid rgba(176,141,74,.35);
+    outline:1px solid rgba(176,141,74,.18); outline-offset:3px; pointer-events:none; border-radius:2px;
+  }
+  @media (min-width:700px){
+    .page{padding-top:48px; padding-bottom:48px}
+    .sheet{padding:64px 64px 60px}
+  }
+
+  .center{display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center}
+
+  .ornament{display:block; margin:0 auto; width:120px; height:auto; color:var(--gold)}
+
+  /* abertura */
+  .intro-text{
+    font-style:italic; font-weight:300; font-size:clamp(1.2rem, 2.2vw + .8rem, 1.55rem); line-height:1.6;
+    max-width:30em; margin:26px auto 34px;
+  }
+  .intro-text .first{font-family:var(--script); font-style:normal; color:var(--gold-deep); font-size:1.9em; display:block; line-height:1.1; margin-bottom:10px}
+  .btn{
+    font:inherit; font-family:var(--display); letter-spacing:.28em; text-transform:uppercase; font-size:.8rem;
+    color:var(--paper); background:var(--gold-deep); border:0; border-radius:999px;
+    padding:14px 28px; cursor:pointer; box-shadow:0 8px 20px -10px rgba(138,106,44,.8);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{background:var(--ink); transform:translateY(-1px)}
+  .link{
+    display:block; margin:16px auto 0; font:inherit; font-style:italic; font-size:.95rem; color:var(--ink-soft);
+    background:none; border:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+
+  /* capa */
+  .cover-kicker{font-family:var(--display); letter-spacing:.3em; text-transform:uppercase; font-size:.74rem; color:var(--ink-soft); margin:24px 0 0; line-height:1.9}
+  .cover-title{font-family:var(--display); font-weight:400; font-size:clamp(1.9rem, 5vw + .8rem, 3rem); line-height:1.2; letter-spacing:.02em; margin:26px 0 0}
+  .cover-name{font-family:var(--script); color:var(--gold); font-size:clamp(3.4rem, 12vw, 5.2rem); line-height:1; margin:20px 0 0}
+  .monogram{font-family:var(--display); letter-spacing:.2em; color:var(--gold-deep); font-size:.9rem; margin-top:30px}
+
+  /* capítulos */
+  .chapter .year{font-family:var(--display); letter-spacing:.5em; color:var(--gold); font-size:.95rem; margin:0 0 24px; padding-left:.5em}
+  .chapter h2{font-family:var(--script); font-weight:400; color:var(--gold-deep); font-size:clamp(2.3rem, 8vw, 3.4rem); line-height:1.2; margin:0 auto; max-width:12em}
+  .chapter .num{font-family:var(--display); letter-spacing:.3em; text-transform:uppercase; font-size:.72rem; color:var(--ink-soft); margin:26px 0 0}
+
+  /* cartas */
+  .date{
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.28em; font-size:.74rem;
+    color:var(--gold-deep); text-align:center; margin:0 0 8px;
+  }
+  .letter h3{
+    font-family:var(--display); font-weight:400; text-align:center; font-size:clamp(1.55rem, 3vw + .8rem, 2.1rem);
+    line-height:1.2; letter-spacing:.02em; margin:0 0 6px;
+  }
+  .letter .rule{display:block; width:70px; height:1px; margin:16px auto 26px; background:linear-gradient(90deg, transparent, var(--gold), transparent)}
+  .body p{margin:0 0 1em; text-wrap:pretty}
+  .body > p:first-child::first-letter{
+    font-family:var(--script); color:var(--gold-deep); float:left; font-size:3.6em; line-height:.8;
+    padding:.08em .1em 0 0;
+  }
+  .body .salute{font-family:var(--script); font-size:1.7em; color:var(--gold-deep); line-height:1.2}
+  .body > p.salute:first-child::first-letter{all:unset}
+  .body .big{font-family:var(--display); letter-spacing:.06em; text-align:center; font-size:1.08em; color:var(--gold-deep); margin:1.4em 0}
+  .body blockquote{
+    margin:1.4em 0; padding:1.1em 1.2em; font-style:italic; font-weight:300;
+    border-left:2px solid var(--gold-light); background:rgba(232,211,154,.14);
+  }
+  .body blockquote p{margin:0 0 .55em}
+  .body blockquote p:last-child{margin:0}
+  .body blockquote cite{display:block; font-style:normal; font-family:var(--display); letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; color:var(--gold-deep); margin-top:.7em}
+  .body .poem p{margin:0 0 .4em}
+  .body .poem p.gap{margin-bottom:1em}
+  .sign{text-align:right; margin-top:1.6em}
+  .sign span{font-family:var(--script); color:var(--gold-deep); font-size:2.1em; line-height:1}
+  .fin{display:block; text-align:center; color:var(--gold); margin-top:1.8em; letter-spacing:.6em; font-size:.8rem; padding-left:.6em}
+
+  /* tela final */
+  .final{background:transparent; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px}
+  .final p{
+    max-width:22em; margin:0 auto; color:#f2e6cc; font-style:italic; font-weight:300;
+    font-size:clamp(1.35rem, 3vw + .8rem, 2rem); line-height:1.55;
+    opacity:0; transform:translateY(10px); transition:opacity 2.4s ease 1.2s, transform 2.4s ease 1.2s;
+  }
+  .final p b{font-weight:400; font-style:normal; font-family:var(--script); color:var(--gold-light); font-size:1.5em; display:inline-block; margin-top:.2em}
+  .final .heart{display:block; margin-top:.8em; font-style:normal; font-size:1.3em; color:#d7867a; animation:beat 1.8s ease-in-out infinite}
+  .final.on p{opacity:1; transform:none}
+  @keyframes beat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
+
+  /* navegação */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 16px max(12px, env(safe-area-inset-bottom));
+    transition:opacity .6s ease;
+  }
+  .nav.hide{opacity:0; pointer-events:none}
+  .nav button{
+    width:48px; height:48px; border-radius:50%; border:1px solid rgba(176,141,74,.5);
+    background:rgba(251,247,239,.85); color:var(--gold-deep); font-size:1.3rem; cursor:pointer;
+    display:grid; place-items:center; transition:background .2s, opacity .2s;
+  }
+  .nav button:hover{background:#fff}
+  .nav button:disabled{opacity:.3; cursor:default}
+  .progress{flex:1; text-align:center}
+  .bar{height:2px; background:rgba(176,141,74,.22); border-radius:2px; overflow:hidden; max-width:260px; margin:0 auto 6px}
+  .bar i{display:block; height:100%; width:0; background:var(--gold); transition:width .6s ease}
+  .count{font-family:var(--display); letter-spacing:.22em; font-size:.7rem; color:var(--ink-soft)}
+
+  @media (prefers-reduced-motion:reduce){
+    .page,.page.on{transition:opacity .3s ease, visibility 0s; transform:none !important}
+    .final .heart{animation:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 120 20">
+    <path d="M2 10h44M74 10h44" stroke="currentColor" stroke-width=".8" fill="none"/>
+    <path d="M60 3c3 4 3 10 0 14c-3-4-3-10 0-14zM52 10c3-2 6-2 8 0c-2 2-5 2-8 0zM68 10c-3-2-6-2-8 0c2 2 5 2 8 0z" fill="currentColor" opacity=".85"/>
+    <circle cx="46" cy="10" r="1.3" fill="currentColor"/><circle cx="74" cy="10" r="1.3" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="book">
+<main class="stage" id="stage">
+
+<!-- 1 · abertura -->
+<section class="page" data-nav="hide">
+  <div class="sheet center">
+    <svg class="ornament" viewBox="0 0 120 20"><use href="#orn"/></svg>
+    <p class="intro-text"><span class="first">Yasmin,</span>separei algumas palavras que escrevi ao longo dos nossos anos juntos. Talvez você já tenha lido algumas delas, mas hoje quero que leia todas novamente. Porque, enquanto você percorre essa história, vai perceber que o homem que escreveu a primeira carta é o mesmo que hoje está prestes a te esperar no altar. E que, durante todo esse tempo, a única coisa que nunca mudou foi a minha certeza de que seria você.</p>
+    <button class="btn" data-go="next">Começar a ler</button>
+    <button class="link" id="resume" hidden></button>
+  </div>
+</section>
+
+<!-- 2 · capa -->
+<section class="page">
+  <div class="sheet center">
+    <svg class="ornament" viewBox="0 0 120 20"><use href="#orn"/></svg>
+    <h1 class="cover-title">Uma história que Deus escreveu, e que eu escolheria viver mil vezes.</h1>
+    <p class="cover-name">Yasmin</p>
+    <p class="cover-kicker">Para Yasmin, com amor.<br>Uma história escrita ao longo dos dias.</p>
+    <p class="monogram">M &amp; Y</p>
+  </div>
+</section>
+
+<!-- capítulo I -->
+<section class="page chapter">
+  <div class="sheet center">
+    <p class="year">2024</p>
+    <h2>Antes de ser minha esposa, você já era minha escolha.</h2>
+    <p class="num">Capítulo I</p>
+  </div>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">15 de abril de 2024</p>
+    <h3>Minha escolha diária</h3><span class="rule"></span>
+    <div class="body">
+      <p>Sua família te ama, sim! Pois você é família. Nossos filhos irão te amar, sim, pois você será mãe deles. Mas nunca se esqueça de que eu, Matheus, te amo pela escolha de te amar sempre mais um pouquinho a cada dia e de poder ter o prazer de acordar todos os dias ao seu lado.</p>
+      <p class="big">Sim, Yasmin, essa é a minha escolha: você, minha escolha diária.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">21 de maio de 2024</p>
+    <h3>Um equilíbrio delicado</h3><span class="rule"></span>
+    <div class="body">
+      <p>Eu tenho a certeza de que o nosso casamento vai ser bem-sucedido, porque somos um equilíbrio delicado de amor, respeito, confiança, comunicação e, hoje, Deus, dentre tantas outras milhões de qualidades.</p>
+      <p>Requer, sim, esforço constante, eu sei. Mas, a partir do momento em que entendemos o que é o amor, por mais importante que seja, sabemos que não é o único ingrediente necessário.</p>
+      <p>Eu sei que vamos andar juntos, sempre, para garantir e cultivar a maior das conexões e a mais profunda e duradoura paixão, não abdicando nunca do amar.</p>
+      <p>Pois sim, eu te amo com todas as letras, em todas as línguas. E hoje, diante de Deus, nosso Criador, e de Nossa Senhora, nossa Mãe, eu te aceito e me dedico a ti, Yasmin, minha mulher.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">25 de maio de 2024</p>
+    <h3>Se não fosse nós</h3><span class="rule"></span>
+    <div class="body">
+      <p>É como um dia li em um poema:</p>
+      <blockquote class="poem">
+        <p class="gap">Se não fosse nós, a vida perderia o encanto.</p>
+        <p>Se não fosse a luz de teu amor, nesses caminhos da vida, eu me perderia.</p>
+        <p>Sem o conforto do teu abraço, eu desanimaria.</p>
+        <p class="gap">Pois nos teus braços encontro a calmaria.</p>
+        <p>Se não fosse teu olhar, o reflexo de um futuro belo não existiria.</p>
+        <p class="gap">Pois neles refletem a esperança de um futuro nosso, um mundo em harmonia.</p>
+        <p>Se não fosse teu doce beijo, o paraíso eu deixaria.</p>
+        <p class="gap">No paraíso me sinto quando nos beijamos.</p>
+        <p>Se não fosse tua afável voz, meus ouvidos não ouviriam mais o belo canto.</p>
+        <p>Se não fosse nós, a vida perderia o encanto.</p>
+      </blockquote>
+      <p>Sem dúvida alguma, você me ensinou a amar e me mostrou que consigo ser amado de todas as maneiras possíveis.</p>
+      <p>Obrigado por cada cartinha, por cada abraço, por cada flor (sim, gente, ela sempre me deu flores e buquês; uma mulher para segurar e não soltar mais), por cada conselho, cada estresse kkkkkk, cada puxão de orelha.</p>
+      <p>Saiba que sou seu eterno parceiro, amigo, confidente, conselheiro, escudeiro e cavalheiro.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">30 de maio de 2024</p>
+    <h3>O melhor momento de nossas vidas</h3><span class="rule"></span>
+    <div class="body">
+      <p>Eu te amo... Acho que ficou claro para você isso ao longo desse tempo juntos kkkkkk.</p>
+      <p>Mas quero reiterar que é um amor tão forte e lindo que me deixa vulnerável da melhor forma possível, que me faz querer ser melhor todos os dias, até mesmo quando os dias são cinzas.</p>
+      <p>Um amor tão forte que me desmistifica a ideia imperfeita da perfeição para ser real.</p>
+      <p>Enfim, estou totalmente disposto a tornar o que temos hoje no melhor momento de nossas vidas.</p>
+      <p class="big">O MELHOR MOMENTO DE NOSSAS VIDAS.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">21 de junho de 2024</p>
+    <h3>O significado de amar</h3><span class="rule"></span>
+    <div class="body">
+      <p>Pois teu amor trouxe significado a todos os conceitos que eu tinha da palavra amar. Foi o sentimento mais lindo que eu já tive a honra de viver.</p>
+      <p>E, se hoje chegamos aqui, foi porque passamos por tudo que precisávamos passar. Agradeço a Deus por cada dificuldade, porque sem elas não seríamos fortes como somos.</p>
+      <p>Obrigado, Yasmin, por tudo o que fez e faz por mim.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">29 de julho de 2024</p>
+    <h3>Orei por nós</h3><span class="rule"></span>
+    <div class="body">
+      <p>Eu, quando consegui crer e ver que, para Deus, desde que fomos apresentados um ao outro, seríamos um dia um só, desde então orei por nós dia após dia.</p>
+      <p>Orei por nós ontem, orei por nós hoje, orarei por nós amanhã.</p>
+      <p>Visto que diz em Coríntios:</p>
+      <blockquote><p>“O amor tudo sofre, tudo crê, tudo espera, tudo suporta.”</p><cite>1 Coríntios 13,7</cite></blockquote>
+      <p class="big">E hoje nos tornamos o tão esperado UM SÓ.</p>
+      <p>Eu não sei como aguentei esperar tudo isso para que hoje possamos estar aqui, porque, se tivesse como... No segundo mês de namoro já estaríamos casados kkkkkkk.</p>
+      <p>Modéstia à parte, o tempo é inimigo, mas só até o momento em que entendemos que ele pode ser o nosso melhor amigo, dando tempo para os planos de Deus acontecerem.</p>
+      <p>Eu te amo, meu benzinho.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">14 de agosto de 2024</p>
+    <h3>Mais do que um eu te amo</h3><span class="rule"></span>
+    <div class="body">
+      <p>Eu te amo... Palavra tantas vezes dita e tantas vezes querida entre a gente, meu amor.</p>
+      <p>Mas um eu te amo dentro de milhares seria apenas mais um eu te amo dentro de milhares. Não que isso seja pouco, até porque falar que EEEEU, MATHEUS, TE AMO, sabendo que essa é uma verdade nossa e na certeza do seu amor, é uma das melhores coisas a se dizer a todo instante.</p>
+      <p>Mas hoje, mais do que um eu te amo, quero te dar a certeza de que cada vez que olho nos seus olhos tenho a garantia de que você é tudo que preciso.</p>
+      <p>Me dói pensar o quanto eu teria perdido na vida se não tivesse insistido na gatinha que não queria nada com esse maluco, o primo da Gabriela.</p>
+      <p>Inclusive, fica aqui o meu MUITO OBRIGADO, prima, por ser uma ponte até a minha salvação e hoje a minha mulher.</p>
+      <p>Obrigado, meu Deus, por me fazer insistente, chato, implicante e meio maluco, pois alguém que passa na sua casa ao anoitecer, vai até a janela do seu quarto e começa a mandar foto perguntando cadê você, na minha concepção, é meio maluco. Mas tudo bem, tudo isso foi por um bem maior: O NÓS.</p>
+      <p>Hoje, não pela última, mas mais uma vez, te agradeço pela chance que me deu de te entregar o meu mais leal e sincero amor e me proporcionar muito mais desse mesmo amor.</p>
+      <p>Obrigado por acreditar quando eu falava:</p>
+      <blockquote><p>“YASMIN, EU NÃO QUERO NADA COM VOCÊ, SÓ VAMOS SER AMIGOS, QUE SEI QUE SEREMOS ÓTIMOS AMIGOS, SOMOS DOIS ENGRAÇADINHOS.”</p></blockquote>
+      <p>Detalhe: era mentira, queria algo com você sim kkkkkkk.</p>
+      <p>Mas faz parte, né? Sei que foi o melhor caminho e o certo para estarmos aqui hoje, diante um do outro, e eu poder reafirmar de uma vez por todas o meu amor e compromisso com a mulher da minha vida.</p>
+      <p class="big">Você, meu amor. Apenas e para sempre você.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">28 de agosto de 2024</p>
+    <h3>O amor é forte como a morte</h3><span class="rule"></span>
+    <div class="body">
+      <p>Olha, meu bem... Infinitamente, intensamente, inevitavelmente, incondicionalmente e inteiramente eu amo e amarei você.</p>
+      <p>Não é de hoje que sou seu maior fã, admirador secreto e indiscreto até kkkkk, mas eu te garanto que sempre irei te aplaudir TÃO alto que você nem vai perceber se alguém não te aplaudir.</p>
+      <p>Pode e deve sempre contar com o meu máximo para ti.</p>
+      <p>Só de poder me ver ao seu lado naquele altar e saber que orei tanto por esse momento e por alguém como você já faz com que meu coração se encha de amor.</p>
+      <p>Faço hoje das palavras de Salomão as minhas:</p>
+      <blockquote><p>“O amor é forte como a morte.”</p><cite>Cântico dos Cânticos 8,6</cite></blockquote>
+      <p>E também quando ele diz que nem muitas águas podem apagar esse amor.</p>
+      <p>E aqui diante de todos reafirmo que o meu voto com você e com Deus é te servir, te guiar, te alegrar, te perdoar, te suportar, te corrigir, te sustentar, te abençoar e, acima de todas as coisas, te amar para o resto de nossas vidas aqui neste mundo.</p>
+    </div>
+  </article>
+</section>
+
+<!-- capítulo II -->
+<section class="page chapter">
+  <div class="sheet center">
+    <p class="year">2025</p>
+    <h2>E os nossos sonhos começaram a ganhar endereço...</h2>
+    <p class="num">Capítulo II</p>
+  </div>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">Uma data que não anotei</p>
+    <h3>Um dia você aceitou ser minha pré-noiva...</h3><span class="rule"></span>
+    <div class="body">
+      <p>Não me lembro exatamente da data, mas jamais poderia deixar esse momento de fora da nossa história.</p>
+      <p>Lembro da felicidade de perceber que estávamos dando mais um passo em direção àquilo que tantas vezes conversamos e sonhamos. Era mais uma demonstração de que queríamos continuar construindo nossa história e que aquele desejo de um dia sermos marido e mulher estava cada vez mais perto.</p>
+      <p>E então, no dia 02 de fevereiro de 2025, veio o nosso noivado.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">02 de fevereiro de 2025</p>
+    <h3>Nosso noivado</h3><span class="rule"></span>
+    <div class="body">
+      <p>Mais uma data que ficará para sempre guardada na nossa história.</p>
+      <p>Naquele dia, demos mais um passo em direção ao nosso sonho. Já não era apenas sobre imaginar nosso casamento, mas sobre assumir ainda mais concretamente o compromisso de chegar até ele.</p>
+      <p>Hoje, olhando para trás, vejo como Deus foi conduzindo cada etapa. Primeiro fomos dois jovens se conhecendo, depois namorados, companheiros, pré-noivos, noivos e agora estamos prestes a nos tornar marido e mulher.</p>
+      <p>Cada etapa teve sua beleza, seu tempo e seu propósito.</p>
+      <p class="big">E eu viveria tudo novamente para chegar exatamente até você.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">03 de fevereiro de 2025</p>
+    <h3>Seu porto seguro</h3><span class="rule"></span>
+    <div class="body">
+      <p>Num mundo onde promessas são quebradas com a mesma facilidade com que são feitas, meu maior desejo é ser o seu porto seguro.</p>
+      <p>Quero ser aquele que te abraça forte quando as tempestades da vida se aproximam, aquele que enxuga suas lágrimas e traz de volta o sorriso que ilumina seu rosto.</p>
+      <p>Quando você olha nos meus olhos, quero que veja não apenas paixão, mas uma profundidade de amor e devoção que vai além das palavras.</p>
+      <p>Quero que sinta, no toque das minhas mãos, a promessa de que nunca estará sozinha. Que meu abraço seja um refúgio, meu peito, o lugar onde você repousa seus medos e ansiedades.</p>
+      <p>Quero que cada momento ao meu lado seja um lembrete de que você é valorizada e amada de uma maneira única.</p>
+      <p>Essa é minha principal vontade: ser para você o que ninguém jamais conseguiu ser. Oferecer não só paixão e desejo, mas uma certeza inabalável de que, independentemente das circunstâncias, você sempre terá um lugar seguro ao meu lado.</p>
+      <p>Que você se sinta completa, amada e, acima de tudo, segura, sabendo que encontrou em mim tudo o que sempre mereceu ter.</p>
+    </div>
+  </article>
+</section>
+
+<!-- capítulo III -->
+<section class="page chapter">
+  <div class="sheet center">
+    <p class="year">2026</p>
+    <h2>Os últimos dias antes do sim</h2>
+    <p class="num">Capítulo III</p>
+  </div>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">07 de dezembro de 2026</p>
+    <h3>Parece que foi ontem...</h3><span class="rule"></span>
+    <div class="body">
+      <p class="salute">Meu amor,</p>
+      <p>Hoje me peguei pensando em como tudo aconteceu tão rápido. Parece que foi ontem que estávamos assistindo àqueles filmes no cinema, vivendo nossos primeiros momentos, descobrindo um ao outro e construindo, sem nem perceber, a história que nos trouxe até aqui.</p>
+      <p>Lembro de quando eu era aquele primo da Gabriela, meio maluco e insistente, tentando conquistar uma gatinha que não queria nada com ele. Kkkkkkk. Quem diria que aquele menino que aparecia na sua janela, mandava fotos e inventava desculpas para chamar sua atenção estaria, alguns anos depois, escrevendo uma carta para a mulher com quem vai se casar?</p>
+      <p>Às vezes penso no quanto nossa história é bonita. Não porque tudo tenha sido perfeito, mas porque cada momento nos trouxe até aqui.</p>
+      <p>E pensar que, naquela época, eu já escrevia sobre você ser minha esposa, sobre nossa família, nossa casa e nossos filhos. Hoje, alguns desses sonhos já têm endereço, nome e até quatro patinhas.</p>
+      <p>Se eu pudesse conversar com aquele Matheus do começo, diria para ele ter paciência, continuar insistindo e confiar nos planos de Deus. Porque ele ainda não fazia ideia de tudo o que estava por vir.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">08 de dezembro de 2026</p>
+    <h3>Nossa casinha, nossa família</h3><span class="rule"></span>
+    <div class="body">
+      <p>Hoje fiquei pensando em uma das coisas que mais me emocionam quando olho para nossa história: conquistamos nosso cantinho.</p>
+      <p class="big">Nossa casinha! Nosso apartamento, nosso lugar no mundo.</p>
+      <p>É engraçado como algo que um dia parecia tão distante se tornou parte da nossa rotina. Hoje temos nossas coisas, nossos móveis, nossas responsabilidades, nossos momentos juntos e nossas duas filhas felinas, Hanna e Amora.</p>
+      <p>Kkkkkkk, quem diria que aquela história de dois namorados se transformaria em uma família com duas gatinhas mandando na casa?</p>
+      <p>Mas é exatamente isso que eu sempre quis. Não era simplesmente conquistar um apartamento, comprar móveis ou ter um endereço. Era construir um lar com você.</p>
+      <p>Um lugar onde pudéssemos chegar depois de um dia cansativo, contar como foi nosso dia, dividir nossas preocupações, fazer planos, rir de coisas bobas e agradecer a Deus por termos um ao outro.</p>
+      <p>E sabe o que mais me emociona? É pensar que ainda estamos apenas começando. Nossa casinha é só o primeiro capítulo de tudo aquilo que ainda quero construir com você.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">09 de dezembro de 2026</p>
+    <h3>A mulher que escolhi para a vida</h3><span class="rule"></span>
+    <div class="body">
+      <p>Hoje quero te agradecer por ser exatamente quem você é.</p>
+      <p>Por todas as vezes em que cuidou de mim, por cada flor, cada cartinha, cada abraço, cada conselho e até por cada puxão de orelha. Kkkkkkk.</p>
+      <p>Você talvez nem perceba, mas me ensinou muita coisa sobre amar e ser amado. Me mostrou que o amor não precisa ser perfeito para ser extraordinário. Que podemos discordar, ter dias difíceis, pensar diferente e ainda assim escolher caminhar na mesma direção.</p>
+      <p>Tenho muito orgulho da mulher que você é e da mulher que continua se tornando.</p>
+      <p>Quero que saiba que estarei sempre aqui para aplaudir suas conquistas. Quero ser aquele que acredita em você até nos dias em que você mesma duvidar da sua capacidade. Quero incentivar seus sonhos, apoiar suas escolhas e te lembrar diariamente do quanto você é especial.</p>
+      <p>Não quero ser apenas o homem com quem você se casou. Quero continuar sendo seu amigo, seu parceiro, seu confidente e seu maior admirador.</p>
+      <p>E espero que, daqui a muitos anos, você ainda encontre em mim aquele menino que fazia de tudo para chamar sua atenção, só que agora com a responsabilidade e a felicidade de ser seu marido.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">10 de dezembro de 2026</p>
+    <h3>Tudo aquilo que ainda vamos viver</h3><span class="rule"></span>
+    <div class="body">
+      <p>Hoje pensei bastante no nosso futuro.</p>
+      <p>Pensei nos nossos filhos, na família que ainda vamos formar, nas viagens que ainda faremos, nas conquistas que ainda teremos e em todas as histórias que ainda vamos contar.</p>
+      <p>Pensei também nos dias difíceis, porque sei que eles existirão. Não quero te prometer uma vida sem problemas, mas quero te prometer que você nunca precisará enfrentá-los sozinha.</p>
+      <p>Quero envelhecer com você. Quero acompanhar suas mudanças, conhecer suas novas versões, descobrir novos sonhos e continuar encontrando motivos para me apaixonar.</p>
+      <p>Quero que nossos filhos cresçam vendo o amor, o respeito e a parceria que construímos. Quero que nossa casa seja um lugar de fé, de acolhimento e de presença de Deus.</p>
+      <p>E, acima de tudo, quero que nossa união nos aproxime cada vez mais Dele.</p>
+      <p>Uma vez escrevi que te amava não com esse coração que morrerá, mas com uma alma que quer te ver no céu. Hoje continuo acreditando nisso mais do que nunca.</p>
+      <p class="big">Não quero apenas dividir esta vida contigo. Quero lutar ao seu lado pela eternidade.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">11 de dezembro de 2026</p>
+    <h3>Minha última carta antes de ser seu marido</h3><span class="rule"></span>
+    <div class="body">
+      <p class="salute">Meu amor,</p>
+      <p class="big">Está chegando.</p>
+      <p>Depois de tantas vezes escrever sobre esse dia, de tantas vezes imaginar como seria, de tantas orações e conversas sobre nosso futuro, finalmente estamos aqui.</p>
+      <p>Confesso que é difícil acreditar que amanhã tudo aquilo que escrevi durante esses anos se tornará realidade.</p>
+      <p>Hoje reli algumas das minhas próprias palavras e percebi que, desde 2024, existe uma coisa que nunca mudou: a certeza de que quero você.</p>
+      <p>Em abril daquele ano escrevi que você era minha escolha diária. Em maio escrevi sobre o casamento que sonhava construir. Em agosto reafirmei meu compromisso com você e com Deus. Em 2025 escrevi sobre ser seu porto seguro.</p>
+      <p>E agora, às vésperas do nosso casamento, percebo que continuo querendo exatamente as mesmas coisas.</p>
+      <p>Talvez hoje eu tenha mais maturidade, mais responsabilidades e uma compreensão ainda maior do que significa construir uma família. Mas o sentimento continua sendo aquele mesmo, só que ainda mais forte.</p>
+      <p>Amanhã não será o fim de uma história de amor. Será o começo de uma nova etapa da nossa história.</p>
+      <p>E eu mal posso esperar para viver tudo isso com você.</p>
+    </div>
+  </article>
+</section>
+
+<section class="page letter">
+  <article class="sheet">
+    <p class="date">12 de dezembro de 2026</p>
+    <h3>Antes de te encontrar no altar</h3><span class="rule"></span>
+    <div class="body">
+      <p class="salute">Meu benzinho,</p>
+      <p>Termino de escrever estas palavras hoje, depois de rezar nosso último terço em intenção ao nosso casamento.</p>
+      <p>E não poderia imaginar uma maneira mais bonita de encerrar tudo isso.</p>
+      <p>Foram tantos terços, tantas orações, tantos pedidos e agradecimentos a Deus ao longo da nossa caminhada. Hoje, mais uma vez, coloquei nossa união nas mãos Dele.</p>
+      <p>Pedi que abençoe nosso casamento, que nos dê sabedoria para tomar nossas decisões, paciência para enfrentar nossas diferenças, humildade para reconhecer nossos erros e força para permanecermos unidos em todos os momentos.</p>
+      <p>Pedi que Nossa Senhora nos cubra com seu manto, proteja nossa casa, nossa futura família e interceda por nós em cada passo dessa caminhada.</p>
+      <p>Agradeci por você. Pela nossa história, pelo nosso encontro, por tudo o que vivemos e por finalmente estarmos prestes a receber o sacramento do matrimônio.</p>
+      <p>E, enquanto rezava, pensei em quantas vezes imaginei esse momento. Quantas vezes escrevi que queria me casar com você. Quantas vezes pedi a Deus que nos permitisse chegar até aqui.</p>
+      <p class="big">Hoje não preciso mais imaginar.</p>
+      <p>Hoje estou aqui, com a certeza de que daqui a pouco vou encontrar no altar a mulher que escolhi para dividir minha vida.</p>
+      <p>Yasmin, quero que você saiba que não estou entrando nesse casamento apenas porque te amo. Estou entrando porque escolho construir uma vida com você. Escolho cuidar de nós, proteger nossa família, honrar nossas promessas e colocar Deus sempre no centro do nosso lar.</p>
+      <p>Quero te amar nos dias em que tudo estiver maravilhoso e também naqueles em que precisarmos nos lembrar do motivo pelo qual escolhemos um ao outro.</p>
+      <p>Quero continuar sendo seu porto seguro, seu maior fã, seu parceiro e seu eterno namorado.</p>
+      <p>E, se existe algo que posso te garantir, é que daqui a pouco, quando estiver diante de você, não estarei realizando apenas o sonho de me casar.</p>
+      <p>Estarei recebendo a graça de me casar com a mulher que sempre sonhei ter ao meu lado.</p>
+      <p>Obrigado por ter aceitado aquele menino meio maluco, por ter acreditado em nós e por ter construído comigo tudo o que temos hoje.</p>
+      <p>Obrigado por ser minha casa, mesmo antes de termos uma casa. Por ser minha família, mesmo antes de termos nossa própria família. E por me mostrar que o amor pode ser, ao mesmo tempo, a maior aventura e a maior calmaria da vida.</p>
+      <p>Daqui a pouco, quando eu te encontrar no altar, quero que você se lembre de todas essas palavras. Quero que saiba que cada uma delas foi escrita por alguém que tinha uma única certeza: era você.</p>
+      <p>E quando chegar o momento de dizer sim, estarei dizendo sim para tudo. Para nossa história, nosso presente, nosso futuro, nossos filhos, nossa casinha, nossas meninas Hanna e Amora, nossos sonhos e até para os desafios que ainda nem conhecemos.</p>
+      <p class="big">Eu escolheria você em todas as minhas vidas.</p>
+      <p>Infinitamente, intensamente, inevitavelmente, incondicionalmente e inteiramente.</p>
+      <p>Que Deus nos permita viver um amor que não termine nesta vida, mas que continue na eternidade.</p>
+      <p>Até agorinha, minha futura esposa.</p>
+      <p>Eu te amo, meu benzinho.</p>
+      <p class="sign"><span>Seu Matheus</span> ❤️</p>
+    </div>
+  </article>
+</section>
+
+<!-- tela final -->
+<section class="page final" data-nav="hide" data-dark>
+  <p>Agora feche os olhos por alguns segundos.<br>Hoje, nossa história ganha um novo nome:<br><b>matrimônio.</b><span class="heart">❤️</span></p>
+</section>
+
+</main>
+
+<nav class="nav" id="nav" aria-label="Páginas">
+  <button id="prev" aria-label="Página anterior">‹</button>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><span class="count" id="count"></span></div>
+  <button id="next" aria-label="Próxima página">›</button>
+</nav>
+</div>
+
+<script>
+(function(){
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  var nav = document.getElementById('nav'), bar = document.getElementById('bar'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var total = pages.length, cur = 0, KEY = 'para-yasmin-pagina';
+
+  function show(i){
+    if(i < 0 || i >= total || i === cur && pages[i].classList.contains('on')) return;
+    var forward = i > cur;
+    pages.forEach(function(p, k){
+      p.classList.remove('on','back');
+      if(k < i) p.classList.add('back');
+    });
+    if(!forward) pages[cur].classList.remove('back');
+    pages[i].scrollTop = 0;
+    pages[i].classList.add('on');
+    cur = i;
+    var hide = pages[i].hasAttribute('data-nav');
+    nav.classList.toggle('hide', hide);
+    document.body.classList.toggle('dark', pages[i].hasAttribute('data-dark'));
+    prev.disabled = i === 0; next.disabled = i === total - 1;
+    bar.style.width = (i / (total - 1) * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + total;
+    try{ if(i > 0) localStorage.setItem(KEY, i); }catch(e){}
+  }
+
+  prev.onclick = function(){ show(cur - 1); };
+  next.onclick = function(){ show(cur + 1); };
+  document.querySelectorAll('[data-go="next"]').forEach(function(b){ b.onclick = function(){ show(cur + 1); }; });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1);
+    if(e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  document.addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 800){
+      show(dx < 0 ? cur + 1 : cur - 1);
+    }
+  }, {passive:true});
+
+  // continuar de onde parou
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem(KEY), 10) || 0; }catch(e){}
+  if(saved > 1 && saved < total){
+    var r = document.getElementById('resume');
+    r.hidden = false;
+    r.textContent = 'continuar de onde parei (página ' + (saved + 1) + ')';
+    r.onclick = function(){ show(saved); };
+  }
+
+  cur = -1; show(0); cur = 0;
+})();
+</script>
+</body>
+</html>
